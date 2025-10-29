@@ -21,7 +21,7 @@ project(chipyard-tests LANGUAGES C CXX)
 set(CMAKE_SYSTEM_NAME         "Generic" CACHE STRING "")
 set(CMAKE_SYSTEM_PROCESSOR    "riscv"   CACHE STRING "")
 
-set(TOOLCHAIN_PREFIX    "riscv64-unknown-elf-")
+set(TOOLCHAIN_PREFIX    "riscv32-unknown-elf-")
 
 set(CMAKE_AR            "${TOOLCHAIN_PREFIX}ar")
 set(CMAKE_ASM_COMPILER  "${TOOLCHAIN_PREFIX}gcc")
@@ -42,8 +42,8 @@ set(CMAKE_EXECUTABLE_SUFFIX            ".riscv")
 #################################
 
 # CPU architecture
-set(ARCH                "rv64imafd")
-set(ABI                 "lp64d")
+set(ARCH                "rv32ima_zicsr")
+set(ABI                 "ilp32")
 set(CMODEL              "medany")
 set(ARCH_FLAGS          -march=${ARCH} -mabi=${ABI} -mcmodel=${CMODEL})
 
@@ -61,6 +61,7 @@ add_compile_options(${ARCH_FLAGS})
 add_compile_options(${SPEC_FLAGS})
 
 add_link_options(-static)
+add_link_options(${ARCH_FLAGS})
 add_link_options(${SPEC_FLAGS})
 add_link_options(-T ${LINKER_SCRIPT})
 
@@ -87,6 +88,16 @@ add_executable(gcd gcd.c)
 add_executable(hello hello.c)
 add_executable(mt-hello mt-hello.c)
 add_executable(symmetric symmetric.c)
+
+add_executable(autoinc autoinc.c)
+add_executable(complex_mul complex_mul.c)
+add_executable(cordic cordic.c)
+add_executable(crc crc.c)
+add_executable(gemm2x2 gemm2x2.c)
+add_executable(sbox sbox.c)
+add_executable(simd simd.c)
+add_executable(stream_add stream_add.c)
+
 
 #################################
 # Disassembly

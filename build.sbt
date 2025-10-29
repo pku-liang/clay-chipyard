@@ -158,7 +158,7 @@ lazy val chipyard = (project in file("generators/chipyard"))
     dsptools, rocket_dsp_utils,
     gemmini, icenet, tracegen, cva6, nvdla, sodor, ibex, fft_generator,
     constellation, mempress, barf, shuttle, caliptra_aes, rerocc,
-    compressacc, saturn, ara, firrtl2_bridge, vexiiriscv)
+    compressacc, saturn, ara, firrtl2_bridge, vexiiriscv, clay)
   .settings(libraryDependencies ++= rocketLibDeps.value)
   .settings(
     libraryDependencies ++= Seq(
@@ -397,6 +397,12 @@ lazy val firechip_bridgestubs = (project in file("generators/firechip/bridgestub
     Test / testOptions += Tests.Argument("-oF")
   )
   .settings(scalaTestSettings)
+
+// Integration for Clay
+lazy val clay = (project in file("generators/clay"))
+  .dependsOn(rocketchip, testchipip)
+  .settings(libraryDependencies ++= rocketLibDeps.value)
+  .settings(commonSettings)
 
 // FireSim top-level project that includes the FireSim harness, CC files, etc needed for FireSim.
 lazy val firechip = (project in file("generators/firechip/chip"))
